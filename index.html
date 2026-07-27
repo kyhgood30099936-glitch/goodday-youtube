@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GOODDAY YouTube Shorts</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Pretendard,sans-serif;
+}
+
+body{
+background:#fff;
+}
+
+.goodday-wrap{
+max-width:1200px;
+margin:auto;
+padding:30px 15px;
+}
+
+.goodday-title{
+font-size:32px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.goodday-sub{
+color:#777;
+margin-bottom:30px;
+}
+
+#youtube-list{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fill,minmax(260px,1fr));
+
+gap:20px;
+
+}
+
+.card{
+
+border-radius:15px;
+
+overflow:hidden;
+
+background:#fff;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+transition:.25s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.card img{
+
+width:100%;
+
+display:block;
+
+}
+
+.card-body{
+
+padding:15px;
+
+}
+
+.card-title{
+
+font-weight:700;
+
+line-height:1.5;
+
+margin-bottom:10px;
+
+}
+
+.card-date{
+
+color:#888;
+
+font-size:13px;
+
+}
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+@media(max-width:768px){
+
+.goodday-title{
+
+font-size:24px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="goodday-wrap">
+
+<h2 class="goodday-title">
+
+🎬 실제 여행 영상
+
+</h2>
+
+<div class="goodday-sub">
+
+GOODDAY가 직접 촬영한 최신 여행 Shorts
+
+</div>
+
+<div id="youtube-list">
+
+불러오는 중...
+
+</div>
+
+</div>
+
+<script>
+
+const API="https://goodday-youtube.kyhgood30099936.workers.dev";
+
+fetch(API)
+
+.then(r=>r.json())
+
+.then(data=>{
+
+const box=document.getElementById("youtube-list");
+
+box.innerHTML="";
+
+data.forEach(v=>{
+
+box.innerHTML+=`
+
+<a class="card"
+
+href="${v.url}"
+
+target="_blank">
+
+<img src="${v.thumbnail}">
+
+<div class="card-body">
+
+<div class="card-title">
+
+${v.title}
+
+</div>
+
+<div class="card-date">
+
+${v.published.substring(0,10)}
+
+</div>
+
+</div>
+
+</a>
+
+`;
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
